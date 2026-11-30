@@ -1,6 +1,6 @@
-# Hi, I'm (your name) 👋
+# Hi, I'm Griffin Connelly 👋
 
-**(Your major) student · Future data analyst**
+**Finance student · Future data analyst**
 
 <!-- Mission 3: put your photo on the line below. -->
 (Your photo goes here.)
