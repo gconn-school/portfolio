@@ -8,7 +8,7 @@
 ## About me
 
 <!-- Mission 1: replace the line below with 2 or 3 sentences about you. -->
-(Write two or three sentences about yourself: what you study, what you enjoy, and the job you would like one day.)
+My name is Griffin Connelly, and I am currently a Senior at the University of Delaware. I am studying Finance and would like to become a Financial Analyst someday for a corporate bank.
 
 ## My skills
 
@@ -16,11 +16,11 @@
 
 | Skill | My level (1–5) |
 | --- | --- |
-| Excel | 3 |
-| Python | 1 |
-| Data visualization | 2 |
-| Machine learning | 1 |
-| Presenting to a team | 3 |
+| Excel | 4 |
+| Python | 4 |
+| Data visualization | 3 |
+| Machine learning | 3 |
+| Presenting to a team | 4 |
 
 ## My projects
 
@@ -29,4 +29,4 @@
 
 ## Contact
 
-- LinkedIn: (paste your LinkedIn link here, or delete this line)
+- LinkedIn: https://www.linkedin.com/in/griffinconnelly/
