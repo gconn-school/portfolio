@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Griffin Connelly | Portfolio</title>
+<meta name="description" content="Portfolio of Griffin Connelly, Finance student at the University of Delaware seeking a data analyst role.">
+<style>
+  :root {
+    --bg: #f6f8fa;
+    --surface: #ffffff;
+    --ink: #1c2b39;
+    --muted: #5a6b7b;
+    --line: #e1e7ed;
+    --accent: #2f6f8f;
+    --accent-soft: #e6f0f5;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(28,43,57,.04), 0 6px 20px rgba(28,43,57,.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 22px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(246,248,250,.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; gap: 22px; overflow-x: auto; padding-top: 14px; padding-bottom: 14px; }
+  nav a {
+    color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 500; white-space: nowrap;
+  }
+  nav a:hover { color: var(--accent); }
+
+  /* Header */
+  header { padding: 64px 0 48px; }
+  .hero { display: flex; align-items: center; gap: 40px; }
+  .photo {
+    width: 168px; height: 168px; flex-shrink: 0;
+    border-radius: 50%; object-fit: cover;
+    border: 4px solid var(--surface);
+    box-shadow: var(--shadow);
+    background: var(--accent-soft);
+  }
+  .eyebrow {
+    display: inline-block; font-size: .78rem; font-weight: 600; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--accent); background: var(--accent-soft);
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 14px;
+  }
+  h1 { font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.15; letter-spacing: -.02em; }
+  .headline { margin-top: 10px; font-size: 1.12rem; color: var(--muted); max-width: 560px; }
+
+  /* Sections */
+  section { padding: 36px 0; border-top: 1px solid var(--line); }
+  h2 {
+    font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 20px;
+  }
+  .about p { font-size: 1.05rem; max-width: 720px; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 22px 24px; box-shadow: var(--shadow);
+  }
+  .stack { display: grid; gap: 16px; }
+  .role-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .role-title { font-size: 1.08rem; font-weight: 650; }
+  .role-org { color: var(--muted); font-size: .95rem; margin-top: 2px; }
+  .date { font-size: .85rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .card ul { margin-top: 12px; padding-left: 18px; color: #33475a; }
+  .card li { margin: 5px 0; }
+  .card li::marker { color: var(--accent); }
+  .subhead { font-size: .95rem; font-weight: 600; color: var(--muted); margin: 26px 0 12px; }
+
+  .label { font-size: .85rem; font-weight: 600; color: var(--ink); margin-top: 14px; }
+  .course-list { color: #33475a; font-size: .95rem; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag {
+    background: var(--surface); border: 1px solid var(--line); color: var(--ink);
+    padding: 8px 16px; border-radius: 999px; font-size: .92rem; font-weight: 500;
+  }
+  .tag.primary { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+
+  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .project {
+    display: block; text-decoration: none; color: var(--ink);
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .project:hover, .project:focus-visible {
+    transform: translateY(-3px); border-color: var(--accent);
+    box-shadow: 0 10px 28px rgba(47,111,143,.14);
+  }
+  .project-num { font-size: .78rem; font-weight: 700; color: var(--accent); letter-spacing: .08em; }
+  .project h3 { font-size: 1.1rem; margin-top: 6px; }
+  .project .go { margin-top: 14px; font-size: .9rem; font-weight: 600; color: var(--accent); }
+
+  .contact-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--accent); color: #fff; text-decoration: none;
+    padding: 12px 22px; border-radius: 999px; font-weight: 600;
+    transition: background .18s ease;
+  }
+  .contact-btn:hover { background: #255a75; }
+  .contact-btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+
+  @media (max-width: 640px) {
+    header { padding: 40px 0 32px; }
+    .hero { flex-direction: column; text-align: center; gap: 22px; }
+    .headline { margin-left: auto; margin-right: auto; }
+    .photo { width: 132px; height: 132px; }
+    .projects { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+    .role-top { flex-direction: column; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap hero">
+    <img class="photo" src="https://github.com/user-attachments/assets/e8496db2-deea-4028-a3e4-b8c3244b5378" alt="Portrait of Griffin Connelly">
+    <div>
+      <span class="eyebrow">Aspiring Data Analyst</span>
+      <h1>Griffin Connelly</h1>
+      <p class="headline">Finance student at the University of Delaware working with Python, Excel and Tableau.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="about" class="about">
+    <h2>About me</h2>
+    <p>I'm a Finance student at the University of Delaware's Alfred Lerner School of Business and Economics, graduating in May 2027, with coursework in FinTech, Management Information Systems and Advanced Machine Learning. As a Teller Intern at Fairfield County Bank, I reconciled transactions and compiled daily reports with a focus on accuracy. I work in Python, Microsoft Excel and Tableau, and I'm looking for a data analyst role.</p>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="stack">
+      <article class="card">
+        <div class="role-top">
+          <div>
+            <div class="role-title">Teller Intern</div>
+            <div class="role-org">Fairfield County Bank · Ridgefield, CT</div>
+          </div>
+          <span class="date">May 2026 – Aug 2026</span>
+        </div>
+        <ul>
+          <li>Reconciled cash drawer daily to zero variance across 50+ daily transactions.</li>
+          <li>Processed seven figures in weekly deposits, withdrawals and transfers under KYC, AML and fraud-detection protocols.</li>
+          <li>Identified and resolved transaction and account discrepancies, escalating flagged activity per compliance procedures.</li>
+          <li>Compiled and reconciled daily transaction reports to support end-of-day branch balancing.</li>
+          <li>Advised 25+ clients daily on deposit, credit and savings products.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="role-top">
+          <div>
+            <div class="role-title">Beach Attendant Manager</div>
+            <div class="role-org">Country Club of Fairfield · Fairfield, CT</div>
+          </div>
+          <span class="date">May 2022 – Aug 2025</span>
+        </div>
+        <ul>
+          <li>Led a team of 6 attendants, assigning daily duties and providing training.</li>
+          <li>Coordinated daily beach operations and enforced safety protocols.</li>
+          <li>Collaborated with Food &amp; Beverage, Lifeguards and Housekeeping to deliver seamless member experiences.</li>
+          <li>Assisted 300+ club members with issues and event scheduling.</li>
+        </ul>
+      </article>
+    </div>
+
+    <h3 class="subhead">Leadership</h3>
+    <div class="stack">
+      <article class="card">
+        <div class="role-top">
+          <div>
+            <div class="role-title">Executive Board, Recruitment Chairman</div>
+            <div class="role-org">Pi Kappa Alpha Fraternity · Newark, DE</div>
+          </div>
+          <span class="date">Dec 2024 – Present</span>
+        </div>
+        <ul>
+          <li>Planned and executed 6 rush events for 90+ active members and 200+ potential new members.</li>
+          <li>Initiated 32 new members across the Spring and Fall 2025 pledge classes, ranking 1st in recruitment at the University of Delaware for the year.</li>
+          <li>Helped organize the James Joseph Hahn Memorial 5k, which raised over $25,000.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="role-top">
+          <div>
+            <div class="role-title">Member</div>
+            <div class="role-org">Accounting Students Association</div>
+          </div>
+          <span class="date">Oct 2025 – Present</span>
+        </div>
+        <ul>
+          <li>Collaborated with 100+ peers through workshops, networking events and guest speaker sessions.</li>
+          <li>Engaged with professionals from 5+ accounting firms and attended 10+ workshops and events.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <article class="card">
+      <div class="role-top">
+        <div>
+          <div class="role-title">Bachelor of Science, Finance</div>
+          <div class="role-org">Alfred Lerner School of Business and Economics, University of Delaware</div>
+        </div>
+        <span class="date">Expected May 2027</span>
+      </div>
+      <div class="label">Relevant coursework</div>
+      <p class="course-list">Advanced Machine Learning · Fundamentals of FinTech · Management Information Systems · Advanced Corporate Finance · Financial Accounting · Managerial Accounting · Investing · Finance · Organizational Management · Marketing</p>
+    </article>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="tags">
+      <span class="tag primary">Python</span>
+      <span class="tag primary">Microsoft Excel</span>
+      <span class="tag primary">Tableau</span>
+      <span class="tag primary">ClaudeAI</span>
+      <span class="tag">Reconciliation</span>
+      <span class="tag">Reporting</span>
+      <span class="tag">KYC / AML</span>
+      <span class="tag">Team Leadership</span>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>My projects</h2>
+    <div class="projects">
+      <a class="card project" href="projects/project-1.html">
+        <div class="project-num">PROJECT 01</div>
+        <h3>My first project</h3>
+        <div class="go">View project →</div>
+      </a>
+      <a class="card project" href="projects/project-2.html">
+        <div class="project-num">PROJECT 02</div>
+        <h3>My second project</h3>
+        <div class="go">View project →</div>
+      </a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <a class="contact-btn" href="https://www.linkedin.com/in/griffinconnelly/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.850-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+      Connect on LinkedIn
+    </a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Griffin Connelly</div>
+</footer>
+
+</body>
+</html>
